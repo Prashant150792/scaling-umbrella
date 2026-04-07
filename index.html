@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Synexis BI — Invoice Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/docx/8.5.0/docx.umd.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── APP SHELL ── -->
+  <div class="shell">
+
+    <!-- SIDEBAR / FORM -->
+    <aside class="sidebar">
+      <header class="brand">
+        <span class="brand-mark">SBI</span>
+        <div>
+          <p class="brand-name">Synexis BI</p>
+          <p class="brand-sub">Invoice Generator</p>
+        </div>
+      </header>
+
+      <form id="invoiceForm" class="form-scroll">
+
+        <!-- ── INVOICE META ── -->
+        <section class="form-section">
+          <h3 class="section-label">Invoice Details</h3>
+          <label class="field">
+            <span>Invoice #</span>
+            <input type="text" id="invoiceNum" value="SBSI/2026/005" />
+          </label>
+          <label class="field">
+            <span>Invoice Date</span>
+            <input type="date" id="invoiceDate" />
+          </label>
+        </section>
+
+        <!-- ── CLIENT ── -->
+        <section class="form-section">
+          <h3 class="section-label">Bill To</h3>
+          <label class="field">
+            <span>Contact Name</span>
+            <input type="text" id="clientName" value="Peg Fletcher" />
+          </label>
+          <label class="field">
+            <span>Company</span>
+            <input type="text" id="clientCompany" value="MedAssessment Inc" />
+          </label>
+        </section>
+
+        <!-- ── LINE ITEMS ── -->
+        <section class="form-section">
+          <h3 class="section-label">Line Items</h3>
+          <div id="lineItems"></div>
+          <button type="button" class="btn-ghost" id="addLine">+ Add Line Item</button>
+        </section>
+
+        <!-- ── BANK DETAILS ── -->
+        <section class="form-section">
+          <h3 class="section-label">Wire Transfer</h3>
+          <label class="field"><span>Account Number</span><input type="text" id="wireAcct" value="894660023019" /></label>
+          <label class="field"><span>Bank Name</span><input type="text" id="wireBank" value="Bank of Nova Scotia" /></label>
+          <label class="field"><span>Swift/BIC</span><input type="text" id="wireSwift" value="NOSCCATT" /></label>
+          <label class="field"><span>Bank Address</span><input type="text" id="wireAddr" value="44 Kind Street West, Toronto, ON M5H 1H1, CA" /></label>
+          <label class="field"><span>Intermediary Bank</span><input type="text" id="intlBank" value="Bank of America NA" /></label>
+          <label class="field"><span>Intermediary Swift</span><input type="text" id="intlSwift" value="BOFAUS3N" /></label>
+          <label class="field"><span>ABA Number</span><input type="text" id="intlAba" value="026009593" /></label>
+          <label class="field"><span>Intermediary Address</span><input type="text" id="intlAddr" value="222 Broadway, New York, NY 10038, US" /></label>
+        </section>
+
+        <section class="form-section">
+          <h3 class="section-label">Direct Deposit</h3>
+          <label class="field"><span>Transit Number</span><input type="text" id="ddTransit" value="89466" /></label>
+          <label class="field"><span>Institution Number</span><input type="text" id="ddInst" value="002" /></label>
+          <label class="field"><span>Account Number</span><input type="text" id="ddAcct" value="0023019" /></label>
+        </section>
+
+      </form>
+
+      <div class="sidebar-footer">
+        <button type="button" class="btn-primary" id="generateBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download Invoice (.docx)
+        </button>
+      </div>
+    </aside>
+
+    <!-- PREVIEW PANE -->
+    <main class="preview-pane">
+      <div class="preview-toolbar">
+        <span class="toolbar-label">Live Preview</span>
+      </div>
+      <div class="preview-scroll">
+        <div class="page-wrap">
+          <div id="invoicePreview" class="invoice-page"></div>
+        </div>
+      </div>
+    </main>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
