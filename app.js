@@ -4,7 +4,7 @@
 
 // ── STATE ──────────────────────────────────────────────────
 let lineItems = [
-  { period: '01-MAR-2026 – 31-MAR-2026', description: 'Argus Management & Consulting', rate: '77.25', qty: '88.0' }
+  { period: '', description: '', rate: '', qty: '' }
 ];
 
 // ── HELPERS ────────────────────────────────────────────────
